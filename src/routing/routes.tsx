@@ -10,6 +10,7 @@ import {
   LeagueChatRoute,
   LeagueDashboardRoute,
   LeaguesRoute,
+  MatchupsRoute,
   ProfileRoute,
 } from './RouteViews'
 import { RouteGuard } from './RouteGuard'
@@ -70,6 +71,11 @@ export const appRoutes: RouteObject[] = [
         path: '/chat/:conversationId',
         element: <ChatConversationRoute />,
         handle: { access: 'protected', title: 'Conversation' } satisfies DyneRouteHandle,
+      },
+      {
+        path: '/leagues/:leagueId/matchups',
+        element: <MatchupsRoute />,
+        handle: { access: 'protected', title: 'Matchups' } satisfies DyneRouteHandle,
       },
       {
         path: '*',

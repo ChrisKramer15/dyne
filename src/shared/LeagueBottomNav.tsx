@@ -36,6 +36,14 @@ export default function LeagueBottomNav({ leagueId }: { leagueId: string }) {
           </NavLink>
         </li>
         <li>
+          <NavLink to={`/leagues/${leagueId}/matchups`} end className="nav-item">
+            <Bubble
+              label="Matchups"
+              icon={<path d="M4 7h10M10 3l4 4-4 4M20 17H10M14 13l-4 4 4 4" />}
+            />
+          </NavLink>
+        </li>
+        <li>
           {/* end={false}: stays highlighted on a conversation inside the league chat. */}
           <NavLink
             to={`/leagues/${leagueId}/chat`}

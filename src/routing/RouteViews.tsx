@@ -11,6 +11,7 @@ const LeaguesPage = lazy(() => import('../features/leagues/LeaguesPage'))
 const LeagueDashboardPage = lazy(() => import('../features/leagues/LeagueDashboardPage'))
 const LeagueChatPage = lazy(() => import('../features/leagues/chat/LeagueChatPage'))
 const LeagueChatConversationPage = lazy(() => import('../features/leagues/chat/LeagueChatConversationPage'))
+const MatchupsPage = lazy(() => import('../features/leagues/matchups/MatchupsPage'))
 const ProfilePage = lazy(() => import('../features/profile/ProfilePage'))
 
 const ConversationListPage = lazy(() => import('../features/chat/ConversationListPage'))
@@ -65,6 +66,13 @@ export function LeagueChatConversationRoute() {
   if (!leagueId || !UUID_PATTERN.test(leagueId)) return <NotFoundView />
   if (!conversationId || !UUID_PATTERN.test(conversationId)) return <NotFoundView />
   return <LeagueChatConversationPage leagueId={leagueId} conversationId={conversationId} />
+}
+
+/** A non-UUID id renders NotFoundView without any lookup. */
+export function MatchupsRoute() {
+  const { leagueId } = useParams()
+  if (!leagueId || !UUID_PATTERN.test(leagueId)) return <NotFoundView />
+  return <MatchupsPage leagueId={leagueId} />
 }
 
 export function ProfileRoute() {

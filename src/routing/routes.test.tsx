@@ -63,6 +63,23 @@ describe('chat routes', () => {
   )
 })
 
+describe('matchups route', () => {
+  const MATCHUPS_PATH = '/leagues/123e4567-e89b-42d3-a456-426614174000/matchups'
+
+  it('registers /leagues/:leagueId/matchups as a protected route', () => {
+    const route = pathed.find((r) => r.path === '/leagues/:leagueId/matchups')
+    expect(route, 'matchups route').toBeDefined()
+    expect((route!.handle as { access?: string }).access).toBe('protected')
+  })
+
+  it('redirects an unauthenticated visit to /leagues/:leagueId/matchups to "/" with state.from and renders no matchups content', async () => {
+    const app = renderApp({ status: 'unauthenticated', path: MATCHUPS_PATH })
+    await waitFor(() => expect(app.location().pathname).toBe('/'))
+    expect(app.location().state).toEqual({ from: MATCHUPS_PATH })
+    expect(app.queryByRole('heading', { name: 'Matchups' })).toBeNull()
+  })
+})
+
 describe('createAppRouter', () => {
   it('passes BASE_URL as the router basename', () => {
     const router = createAppRouter()
