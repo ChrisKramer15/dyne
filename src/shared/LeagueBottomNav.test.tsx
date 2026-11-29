@@ -21,13 +21,21 @@ function currentLinks(): HTMLElement[] {
 }
 
 describe('LeagueBottomNav', () => {
-  it('lists Overview, Matchups, Chat, Back to Home in that order', () => {
+  it('lists Overview, Matchups, Players, Chat, Back to Home in that order', () => {
     renderAt(BASE)
     const nav = screen.getByRole('navigation', { name: 'League' })
     const labels = within(nav)
       .getAllByRole('link')
       .map((a) => a.textContent)
-    expect(labels).toEqual(['Overview', 'Matchups', 'Chat', 'Back to Home'])
+    expect(labels).toEqual(['Overview', 'Matchups', 'Players', 'Chat', 'Back to Home'])
+  })
+
+  it('links Players to /leagues/:leagueId/players and marks only it current there', () => {
+    renderAt(`${BASE}/players`)
+    expect(screen.getByRole('link', { name: 'Players' }).getAttribute('href')).toBe(`${BASE}/players`)
+    const current = currentLinks()
+    expect(current).toHaveLength(1)
+    expect(current[0].textContent).toBe('Players')
   })
 
   it('links the Matchups button to /leagues/:leagueId/matchups', () => {

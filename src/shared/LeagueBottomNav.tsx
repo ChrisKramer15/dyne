@@ -44,6 +44,21 @@ export default function LeagueBottomNav({ leagueId }: { leagueId: string }) {
           </NavLink>
         </li>
         <li>
+          <NavLink to={`/leagues/${leagueId}/players`} end className="nav-item">
+            <Bubble
+              label="Players"
+              icon={
+                <>
+                  <circle cx="9" cy="8" r="3.5" />
+                  <path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6" />
+                  <circle cx="17.5" cy="9" r="2.5" />
+                  <path d="M17 14.2c2.6.2 4.5 2.1 4.5 5.3" />
+                </>
+              }
+            />
+          </NavLink>
+        </li>
+        <li>
           {/* end={false}: stays highlighted on a conversation inside the league chat. */}
           <NavLink
             to={`/leagues/${leagueId}/chat`}

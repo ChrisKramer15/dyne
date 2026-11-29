@@ -17,7 +17,7 @@ describe('LeagueDashboardPage', () => {
     const { container } = renderPage()
     expect(container.querySelector('main')).toBeNull()
     const nav = screen.getByRole('navigation', { name: 'League' })
-    expect(within(nav).getAllByRole('link').map((l) => l.textContent)).toEqual(['Overview', 'Matchups', 'Chat', 'Back to Home'])
+    expect(within(nav).getAllByRole('link').map((l) => l.textContent)).toEqual(['Overview', 'Matchups', 'Players', 'Chat', 'Back to Home'])
     expect(screen.queryByRole('navigation', { name: 'Primary' })).toBeNull()
   })
 

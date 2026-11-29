@@ -68,6 +68,13 @@ describe('BottomNav current item', () => {
   })
 })
 
+describe('BottomNav', () => {
+  it('has no Players item; Players lives in the league nav', () => {
+    renderAt('/home')
+    expect(screen.queryByRole('link', { name: 'Players' })).toBeNull()
+  })
+})
+
 describe('BottomNav Chat item', () => {
   it('links to /chat', () => {
     renderAt('/home')

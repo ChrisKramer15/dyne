@@ -67,3 +67,23 @@ owner and, in a single transaction, disables only that trigger, inserts rows wit
 explicit timestamps, and re-enables it before commit (a failure rolls back).
 All other checks still run. Read markers are set directly on
 `conversation_participants.last_read_at` so the unread counts are exact.
+
+## 3. MLB and minor league players and stats
+```
+npm run load:mlb -- --dry-run                   # fetch and summarise, no writes
+npm run load:mlb -- --allow-hosted              # load/refresh hosted
+npm run load:mlb                                # load/refresh local
+npm run load:mlb -- --season=2025 --levels=1,11 [--allow-hosted]
+```
+Needs the `20250314000000_mlb_players.sql` migration applied first, plus
+`SUPABASE_SERVICE_ROLE_KEY`. Pulls teams, players and hitting/pitching season
+stats from the MLB Stats API for MLB (1), Triple-A (11), Double-A (12), High-A
+(13), Single-A (14) and Rookie (16); `--levels` limits that. About 230 teams,
+9,000 players and 13,500 stat rows for a full season. All writes are upserts,
+so re-running refreshes the data. Tables: `mlb_teams` (`parent_org_id` is the
+owning MLB club), `mlb_players` (`team_id` is the current team at any level),
+`mlb_player_season_stats` (one row per player, season, level and group; the
+full stat object is in the `stats` jsonb column).
+The MLB Stats API is unofficial and not licensed for commercial use; this is a
+stopgap. On a network with TLS inspection, run with
+`NODE_OPTIONS=--use-system-ca` if you get `UNABLE_TO_GET_ISSUER_CERT_LOCALLY`.

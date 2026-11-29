@@ -9,6 +9,7 @@ import {
   LeagueChatConversationRoute,
   LeagueChatRoute,
   LeagueDashboardRoute,
+  LeaguePlayersRoute,
   LeaguesRoute,
   MatchupsRoute,
   ProfileRoute,
@@ -76,6 +77,11 @@ export const appRoutes: RouteObject[] = [
         path: '/leagues/:leagueId/matchups',
         element: <MatchupsRoute />,
         handle: { access: 'protected', title: 'Matchups' } satisfies DyneRouteHandle,
+      },
+      {
+        path: '/leagues/:leagueId/players',
+        element: <LeaguePlayersRoute />,
+        handle: { access: 'protected', title: 'Players' } satisfies DyneRouteHandle,
       },
       {
         path: '*',
