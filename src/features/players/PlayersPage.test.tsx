@@ -32,8 +32,8 @@ const player: Player = {
 
 type LoadPage = PlayerLoader['loadPage']
 
-function renderPage(loadPage: LoadPage, teams: string[] = ['Los Angeles Angels', 'Toledo Mud Hens']) {
-  const loader: PlayerLoader = { loadPage, loadTeams: async () => ({ ok: true, teams }) }
+function renderPage(loadPage: LoadPage, orgs: string[] = ['Los Angeles Angels', 'Toledo Mud Hens']) {
+  const loader: PlayerLoader = { loadPage, loadOrgs: async () => ({ ok: true, orgs }) }
   return render(
     <MemoryRouter initialEntries={['/leagues/l1/players']}>
       <PlayersPage leagueId="l1" loader={loader} />
@@ -110,17 +110,17 @@ describe('PlayersPage', () => {
       expect(nameQueries).toHaveLength(1)
     })
 
-    it('filters by team, level and position', async () => {
+    it('filters by organization, level and position', async () => {
       const loadPage = vi.fn<LoadPage>(async () => ({ ok: true, players: [player], total: 1 }))
       renderPage(loadPage)
-      await screen.findByRole('option', { name: 'Toledo Mud Hens' })
-      fireEvent.change(screen.getByLabelText('Team'), { target: { value: 'Toledo Mud Hens' } })
+      await screen.findByRole('option', { name: 'Los Angeles Angels' })
+      fireEvent.change(screen.getByLabelText('Organization'), { target: { value: 'Los Angeles Angels' } })
       fireEvent.change(screen.getByLabelText('Level'), { target: { value: 'AAA' } })
       fireEvent.change(screen.getByLabelText('Position'), { target: { value: 'SS' } })
       await waitFor(() =>
         expect(loadPage).toHaveBeenLastCalledWith(0, 25, {
           name: '',
-          team: 'Toledo Mud Hens',
+          org: 'Los Angeles Angels',
           level: 'AAA',
           position: 'SS',
         }),

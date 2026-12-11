@@ -61,15 +61,15 @@ describe('createPlayerLoader.loadPage', () => {
     ])
   })
 
-  it('filters by team, level and position', async () => {
+  it('filters by organization, level and position', async () => {
     const { client, calls } = fakeClient({ data: [], count: 0 })
     await createPlayerLoader(client).loadPage(2, 25, {
       name: '',
-      team: 'Toledo Mud Hens',
+      org: 'Toledo Mud Hens',
       level: 'AAA',
       position: 'SS',
     })
-    expect(calls).toContainEqual(['eq', 'current_team', 'Toledo Mud Hens'])
+    expect(calls).toContainEqual(['eq', 'current_org', 'Toledo Mud Hens'])
     expect(calls).toContainEqual(['eq', 'last_level_seen', 'AAA'])
     expect(calls).toContainEqual(['eq', 'position', 'SS'])
     expect(calls).toContainEqual(['range', 50, 74])
@@ -82,17 +82,17 @@ describe('createPlayerLoader.loadPage', () => {
   })
 })
 
-describe('createPlayerLoader.loadTeams', () => {
-  it('returns the team names from the teams view', async () => {
-    const { client, tables } = fakeClient({ data: [{ team: 'FA' }, { team: 'Toledo Mud Hens' }] })
-    const res = await createPlayerLoader(client).loadTeams()
-    expect(res).toEqual({ ok: true, teams: ['FA', 'Toledo Mud Hens'] })
-    expect(tables).toEqual(['mlb_player_teams'])
+describe('createPlayerLoader.loadOrgs', () => {
+  it('returns the organization names from the orgs view', async () => {
+    const { client, tables } = fakeClient({ data: [{ org: 'FA' }, { org: 'Toledo Mud Hens' }] })
+    const res = await createPlayerLoader(client).loadOrgs()
+    expect(res).toEqual({ ok: true, orgs: ['FA', 'Toledo Mud Hens'] })
+    expect(tables).toEqual(['mlb_player_orgs'])
   })
 
   it('reports a failed query', async () => {
     const { client } = fakeClient({ data: [], error: { message: 'boom' } })
-    expect(await createPlayerLoader(client).loadTeams()).toEqual({
+    expect(await createPlayerLoader(client).loadOrgs()).toEqual({
       ok: false,
       reason: 'Players could not be loaded.',
     })

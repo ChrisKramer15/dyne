@@ -28,12 +28,12 @@ export interface Player {
 /** Empty string means "any". */
 export interface PlayerFilters {
   name: string
-  team: string
+  org: string
   level: string
   position: string
 }
 
-export const EMPTY_FILTERS: PlayerFilters = { name: '', team: '', level: '', position: '' }
+export const EMPTY_FILTERS: PlayerFilters = { name: '', org: '', level: '', position: '' }
 
 /** Highest level first. Matches mlb_players.last_level_seen. */
 export const LEVELS = ['MLB', 'AAA', 'AA', 'High-A', 'Single-A', 'Rookie'] as const
@@ -45,13 +45,13 @@ export type LoadPlayersResult =
   | { ok: true; players: Player[]; total: number }
   | { ok: false; reason: string }
 
-export type LoadTeamsResult = { ok: true; teams: string[] } | { ok: false; reason: string }
+export type LoadOrgsResult = { ok: true; orgs: string[] } | { ok: false; reason: string }
 
 export interface PlayerLoader {
   /** One page of players matching the filters, ordered by name (zero-based page). Never rejects. */
   loadPage(page: number, perPage: number, filters: PlayerFilters): Promise<LoadPlayersResult>
-  /** Every team that has at least one player, sorted. Never rejects. */
-  loadTeams(): Promise<LoadTeamsResult>
+  /** Every organization that has at least one player, sorted. Never rejects. */
+  loadOrgs(): Promise<LoadOrgsResult>
 }
 
 export const PLAYERS_LOAD_FAILURE_MESSAGE = 'Players could not be loaded.'
@@ -128,7 +128,7 @@ export function createPlayerLoader(client: SupabaseClient): PlayerLoader {
         for (const t of nameTokens(filters.name)) {
           query = query.or(`first_name.ilike.*${t}*,last_name.ilike.*${t}*`)
         }
-        if (filters.team) query = query.eq('current_team', filters.team)
+        if (filters.org) query = query.eq('current_org', filters.org)
         if (filters.level) query = query.eq('last_level_seen', filters.level)
         if (filters.position) query = query.eq('position', filters.position)
         const { data, error, count } = await withTimeout(
@@ -147,13 +147,13 @@ export function createPlayerLoader(client: SupabaseClient): PlayerLoader {
         return { ok: false, reason: PLAYERS_LOAD_FAILURE_MESSAGE }
       }
     },
-    async loadTeams() {
+    async loadOrgs() {
       try {
         const { data, error } = await withTimeout(
-          Promise.resolve(client.from('mlb_player_teams').select('team').order('team').limit(1000)),
+          Promise.resolve(client.from('mlb_player_orgs').select('org').order('org').limit(1000)),
         )
         if (error) return { ok: false, reason: PLAYERS_LOAD_FAILURE_MESSAGE }
-        return { ok: true, teams: ((data ?? []) as { team: string }[]).map((r) => r.team) }
+        return { ok: true, orgs: ((data ?? []) as { org: string }[]).map((r) => r.org) }
       } catch {
         return { ok: false, reason: PLAYERS_LOAD_FAILURE_MESSAGE }
       }
@@ -174,10 +174,10 @@ export function getDefaultPlayerLoader(): PlayerLoader {
         return { ok: false, reason: PLAYERS_LOAD_FAILURE_MESSAGE }
       }
     },
-    async loadTeams() {
+    async loadOrgs() {
       try {
         const { supabase } = await import('../../supabase')
-        return await createPlayerLoader(supabase).loadTeams()
+        return await createPlayerLoader(supabase).loadOrgs()
       } catch {
         return { ok: false, reason: PLAYERS_LOAD_FAILURE_MESSAGE }
       }

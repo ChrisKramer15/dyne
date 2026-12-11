@@ -77,15 +77,15 @@ export default function PlayersPage({
   const [page, setPage] = useState(0)
   const [filters, setFilters] = useState<PlayerFilters>(EMPTY_FILTERS)
   const [nameInput, setNameInput] = useState('')
-  const [teams, setTeams] = useState<readonly string[]>([])
+  const [orgs, setOrgs] = useState<readonly string[]>([])
   const [loaded, setLoaded] = useState<Loaded | null>(null)
   const [selected, setSelected] = useState<Player | null>(null)
 
-  // Team options. If this fails the team filter just offers "All teams".
+  // Organization options. If this fails the filter just offers "All organizations".
   useEffect(() => {
     let cancelled = false
-    void (loader ?? getDefaultPlayerLoader()).loadTeams().then((res) => {
-      if (!cancelled && res.ok) setTeams(res.teams)
+    void (loader ?? getDefaultPlayerLoader()).loadOrgs().then((res) => {
+      if (!cancelled && res.ok) setOrgs(res.orgs)
     })
     return () => {
       cancelled = true
@@ -120,7 +120,7 @@ export default function PlayersPage({
     }
   }, [loader, page, filters, key])
 
-  function setSelectFilter(field: 'team' | 'level' | 'position', value: string) {
+  function setSelectFilter(field: 'org' | 'level' | 'position', value: string) {
     setFilters((f) => ({ ...f, [field]: value }))
     setPage(0)
   }
@@ -131,7 +131,7 @@ export default function PlayersPage({
     setPage(0)
   }
 
-  const filtering = nameInput.trim() !== '' || filters.team !== '' || filters.level !== '' || filters.position !== ''
+  const filtering = nameInput.trim() !== '' || filters.org !== '' || filters.level !== '' || filters.position !== ''
 
   // Loading until a result arrives for the page and filters being shown.
   const state = loaded !== null && loaded.key === key ? loaded : ({ status: 'loading' } as const)
@@ -157,12 +157,12 @@ export default function PlayersPage({
             />
           </label>
           <label className="player-filter">
-            <span>Team</span>
-            <select value={filters.team} onChange={(e) => setSelectFilter('team', e.target.value)}>
-              <option value="">All teams</option>
-              {teams.map((t) => (
-                <option key={t} value={t}>
-                  {t}
+            <span>Organization</span>
+            <select value={filters.org} onChange={(e) => setSelectFilter('org', e.target.value)}>
+              <option value="">All organizations</option>
+              {orgs.map((o) => (
+                <option key={o} value={o}>
+                  {o}
                 </option>
               ))}
             </select>
