@@ -134,3 +134,18 @@ Limits**.
 Note: email confirmation is currently **disabled** (`mailer_autoconfirm = true`)
 to allow testing without SMTP. Re-enable it (**Authentication -> Sign In /
 Providers -> Email -> Confirm email**) once SMTP is in place.
+
+### Player headshots
+
+The player modal shows initials instead of a photo. The `headshot_url` column
+(built in `scripts/enrich_players.py` from the MLB image CDN) is still loaded
+but not displayed. For most players, including stars like Mike Trout, Shohei
+Ohtani and Aaron Judge, `img.mlbstatic.com` returns MLB's home-plate
+placeholder, and for many minor leaguers it returns a gray silhouette. In a
+25-player sample of active players, only about 9 had a real photo. Other URL
+forms (`securea.mlb.com`, `content.mlb.com`, `midfield.mlbstatic.com`, the
+`83`/`silo`/`milb` variants) return the same placeholder.
+
+To fix, use a licensed photo source and store its URLs in `headshot_url`, then
+show the image in `PlayerDetails` in `src/features/players/PlayersPage.tsx`
+(with initials as the fallback).
