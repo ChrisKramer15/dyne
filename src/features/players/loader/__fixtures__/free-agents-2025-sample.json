@@ -1,0 +1,158 @@
+{
+    "copyright":  "Copyright 2026 MLB Advanced Media, L.P.  Use of any content on this page acknowledges agreement to the terms posted here http://gdx.mlb.com/components/copyright.txt",
+    "freeAgents":  [
+                       {
+                           "player":  {
+                                          "id":  670183,
+                                          "fullName":  "Garrett Acton",
+                                          "link":  "/api/v1/people/670183",
+                                          "nameSlug":  "garrett-acton-670183"
+                                      },
+                           "originalTeam":  {
+                                                "id":  115,
+                                                "name":  "Colorado Rockies",
+                                                "link":  "/api/v1/teams/115"
+                                            },
+                           "newTeam":  {
+                                           "id":  146,
+                                           "name":  "Miami Marlins",
+                                           "link":  "/api/v1/teams/146"
+                                       },
+                           "notes":  "Claimed Off Waivers",
+                           "dateSigned":  "2026-02-03",
+                           "dateDeclared":  "2026-02-03",
+                           "position":  {
+                                            "code":  "E",
+                                            "name":  "Relief Pitcher",
+                                            "type":  "Pitcher",
+                                            "abbreviation":  "RP"
+                                        }
+                       },
+                       {
+                           "player":  {
+                                          "id":  677941,
+                                          "fullName":  "Jordyn Adams",
+                                          "link":  "/api/v1/people/677941",
+                                          "nameSlug":  "jordyn-adams-677941"
+                                      },
+                           "originalTeam":  {
+                                                "id":  110,
+                                                "name":  "Baltimore Orioles",
+                                                "link":  "/api/v1/teams/110"
+                                            },
+                           "newTeam":  {
+                                           "id":  158,
+                                           "name":  "Milwaukee Brewers",
+                                           "link":  "/api/v1/teams/158"
+                                       },
+                           "notes":  "Minor League Contract",
+                           "dateSigned":  "2026-02-04",
+                           "dateDeclared":  "2025-09-29",
+                           "position":  {
+                                            "code":  "O",
+                                            "name":  "Outfield",
+                                            "type":  "Outfielder",
+                                            "abbreviation":  "OF"
+                                        }
+                       },
+                       {
+                           "player":  {
+                                          "id":  686654,
+                                          "fullName":  "Ty Adcock",
+                                          "link":  "/api/v1/people/686654",
+                                          "nameSlug":  "ty-adcock-686654"
+                                      },
+                           "originalTeam":  {
+                                                "id":  121,
+                                                "name":  "New York Mets",
+                                                "link":  "/api/v1/teams/121"
+                                            },
+                           "newTeam":  {
+                                           "id":  135,
+                                           "name":  "San Diego Padres",
+                                           "link":  "/api/v1/teams/135"
+                                       },
+                           "notes":  "One-Year contract",
+                           "dateSigned":  "2025-12-04",
+                           "position":  {
+                                            "code":  "E",
+                                            "name":  "Relief Pitcher",
+                                            "type":  "Pitcher",
+                                            "abbreviation":  "RP"
+                                        }
+                       },
+                       {
+                           "player":  {
+                                          "id":  605113,
+                                          "fullName":  "Nick Ahmed",
+                                          "link":  "/api/v1/people/605113",
+                                          "nameSlug":  "nick-ahmed-605113"
+                                      },
+                           "originalTeam":  {
+                                                "id":  140,
+                                                "name":  "Texas Rangers",
+                                                "link":  "/api/v1/teams/140"
+                                            },
+                           "newTeam":  {
+                                           "link":  "/api/v1/teams/null"
+                                       },
+                           "notes":  "Minor League Free Agent",
+                           "dateDeclared":  "2025-05-05",
+                           "position":  {
+                                            "code":  "6",
+                                            "name":  "Shortstop",
+                                            "type":  "Infielder",
+                                            "abbreviation":  "SS"
+                                        }
+                       },
+                       {
+                           "player":  {
+                                          "id":  678921,
+                                          "fullName":  "Raúl Alcantara",
+                                          "link":  "/api/v1/people/678921",
+                                          "nameSlug":  "raul-alcantara-678921"
+                                      },
+                           "originalTeam":  {
+                                                "id":  158,
+                                                "name":  "Milwaukee Brewers",
+                                                "link":  "/api/v1/teams/158"
+                                            },
+                           "newTeam":  {
+                                           "link":  "/api/v1/teams/null"
+                                       },
+                           "notes":  "Minor League Free Agent",
+                           "dateDeclared":  "2025-11-06",
+                           "position":  {
+                                            "code":  "E",
+                                            "name":  "Relief Pitcher",
+                                            "type":  "Pitcher",
+                                            "abbreviation":  "RP"
+                                        }
+                       },
+                       {
+                           "player":  {
+                                          "id":  680769,
+                                          "fullName":  "CJ Alexander",
+                                          "link":  "/api/v1/people/680769",
+                                          "nameSlug":  "cj-alexander-680769"
+                                      },
+                           "originalTeam":  {
+                                                "id":  119,
+                                                "name":  "Los Angeles Dodgers",
+                                                "link":  "/api/v1/teams/119"
+                                            },
+                           "newTeam":  {
+                                           "link":  "/api/v1/teams/null"
+                                       },
+                           "notes":  "Minor League Free Agent",
+                           "dateDeclared":  "2025-11-06",
+                           "position":  {
+                                            "code":  "5",
+                                            "name":  "Third Base",
+                                            "type":  "Infielder",
+                                            "abbreviation":  "3B"
+                                        }
+                       }
+                   ],
+    "season":  "2025"
+}

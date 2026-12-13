@@ -67,3 +67,86 @@ owner and, in a single transaction, disables only that trigger, inserts rows wit
 explicit timestamps, and re-enables it before commit (a failure rolls back).
 All other checks still run. Read markers are set directly on
 `conversation_participants.last_read_at` so the unread counts are exact.
+
+# MLB player loader
+
+Loads MLB and affiliated minor league players (sport ids 1, 11, 12, 13, 14, 16)
+with year-by-year, per-level statistics from the unofficial MLB Stats API into
+`mlb_teams`, `mlb_players` and `mlb_player_season_stats`. Apply the
+`20250320000000_mlb_player_data.sql` migration first.
+
+```
+npm run load:players -- --dry-run --player 545361 --player 699060
+npm run load:players -- --limit 200
+npm run load:players -- --resume [--allow-hosted]
+```
+
+| Option | Meaning |
+| --- | --- |
+| `--dry-run` | Fetch and evaluate, write nothing, print the counts. Needs no service role key |
+| `--limit N` | Process only the first N candidates |
+| `--player ID` | Process only this player id (repeatable) |
+| `--concurrency N` | Players processed at once and max concurrent requests (default 4) |
+| `--delay-ms N` | Minimum delay between request starts (default 100) |
+| `--resume` | Skip players completed by an earlier run with the same options (`.player-loader-checkpoint.json`, git-ignored) |
+| `--allow-hosted` | Required to write to a non-local `SUPABASE_URL` (or `SEED_ALLOW_HOSTED=1`) |
+| `--emit-sql FILE` | Write the data as a SQL script to FILE instead of Supabase. Needs no URL or key, never connects to Supabase, and ignores the checkpoint |
+
+## Loading without a Supabase connection (SQL file)
+
+If Supabase is unreachable from your machine (for example behind a VPN) but the
+dashboard SQL editor works:
+
+1. In the SQL editor, run `supabase/migrations/20250320000000_mlb_player_data.sql`
+   (paste its contents) if the tables do not exist yet.
+2. Generate the file: `npm run load:players -- --emit-sql load.sql [--limit N] [--player ID]`.
+   `/load.sql` is git-ignored.
+3. Paste the contents of `load.sql` into the SQL editor and run it. It is one
+   transaction (`begin;` ... `commit;`) made of idempotent upserts, so it can be
+   run again. It never deletes rows.
+
+Stale players are not marked inactive in this mode, because the loader cannot read
+what is already stored. Large files may exceed the editor's size limit; use
+`--limit` or `--player` to split the load.
+
+Reads `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` from the environment or
+`.env`. The key is never printed. A failed player is listed in the summary and
+the exit code is 1; other players are still written.
+
+Behind a corporate proxy, Node may reject the MLB certificate. Set
+`NODE_OPTIONS=--use-system-ca` (PowerShell: `$env:NODE_OPTIONS='--use-system-ca'`).
+
+MLB's notice allows only individual, non-commercial, non-bulk use without written
+authorization (https://gdx.mlb.com/components/copyright.txt). The loader prints
+this at startup. Do not use the data in a commercial product without a license.
+
+# Live game probe
+
+Checks that the live game feed works. It polls `GET /api/v1.1/game/{gamePk}/feed/live`
+and records what comes back. It is read-only: it never writes to Supabase and needs
+no `.env` values.
+
+```
+npm run probe:live                                   # find a live winter league game (sportId 17) today
+npm run probe:live -- --sport 17 --date 2026-12-13 --interval 10 --timeout 120
+npm run probe:live -- --game-pk 851467 --timeout 1   # watch a specific game, for example a Final one
+```
+
+| Option | Meaning |
+| --- | --- |
+| `--sport ID` | sportId searched for `abstractGameState = Live` (default 17) |
+| `--date YYYY-MM-DD` | Schedule date (default today, UTC) |
+| `--game-pk N` | Skip the schedule search and watch this game |
+| `--interval SEC` | Seconds between feed polls (default 10) |
+| `--timeout MIN` | Stop after this many minutes (default 60). Also bounds the wait for a game to start; the schedule is re-polled every 60 s |
+
+Each poll prints the feed `metaData.timeStamp`, inning and state, score, play count
+and pitches with speed data. The probe stops when the game is `Final` or at the
+timeout, prints a summary (polls, feed changes, longest gap between changes, lag
+between feed timestamp and wall clock, whether pitch speed data is present) and
+writes `./live-probe-{gamePk}.json` (git-ignored). `metaData.timeStamp` is UTC in
+the form `yyyyMMdd_HHmmss`. Lag includes the age of the last feed update, so it
+is an upper bound on delivery delay.
+
+Behind a corporate proxy, set `NODE_OPTIONS=--use-system-ca` (PowerShell:
+`$env:NODE_OPTIONS='--use-system-ca'`), as for the loader.

@@ -10,7 +10,10 @@
     "preview": "vite preview",
     "test": "vitest --run",
     "seed:users": "node scripts/seed-users.mjs",
-    "seed:messages": "node scripts/seed-messages.mjs"
+    "seed:messages": "node scripts/seed-messages.mjs",
+    "load:players": "node scripts/load-mlb-players.ts",
+    "probe:live": "node scripts/watch-live-game.ts",
+    "smoke:mlb-migration": "node scripts/smoke-mlb-migration.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.118.0",

@@ -1,0 +1,59 @@
+{
+    "copyright":  "Copyright 2026 MLB Advanced Media, L.P.  Use of any content on this page acknowledges agreement to the terms posted here http://gdx.mlb.com/components/copyright.txt",
+    "people":  [
+                   {
+                       "id":  642607,
+                       "fullName":  "Dario Agrazal",
+                       "link":  "/api/v1/people/642607",
+                       "firstName":  "Dario",
+                       "lastName":  "Agrazal",
+                       "birthDate":  "1994-12-28",
+                       "currentAge":  31,
+                       "birthCity":  "Aguadulce",
+                       "birthCountry":  "Panama",
+                       "height":  "6\u0027 2\"",
+                       "weight":  225,
+                       "active":  true,
+                       "currentTeam":  {
+                                           "id":  667,
+                                           "name":  "Aguilas Cibaenas",
+                                           "link":  "/api/v1/teams/667",
+                                           "parentOrgId":  11
+                                       },
+                       "primaryPosition":  {
+                                               "code":  "1",
+                                               "name":  "Pitcher",
+                                               "type":  "Pitcher",
+                                               "abbreviation":  "P"
+                                           },
+                       "useName":  "Dario",
+                       "useLastName":  "Agrazal",
+                       "middleName":  "Abdiel",
+                       "boxscoreName":  "Agrazal",
+                       "nickName":  "Rey",
+                       "gender":  "M",
+                       "nameMatrilineal":  "Espinosa",
+                       "isPlayer":  true,
+                       "isVerified":  true,
+                       "mlbDebutDate":  "2019-06-15",
+                       "batSide":  {
+                                       "code":  "R",
+                                       "description":  "Right"
+                                   },
+                       "pitchHand":  {
+                                         "code":  "R",
+                                         "description":  "Right"
+                                     },
+                       "nameFirstLast":  "Dario Agrazal",
+                       "nameSlug":  "dario-agrazal-642607",
+                       "firstLastName":  "Dario Agrazal",
+                       "lastFirstName":  "Agrazal, Dario",
+                       "lastInitName":  "Agrazal, D",
+                       "initLastName":  "D Agrazal",
+                       "fullFMLName":  "Dario Abdiel Agrazal",
+                       "fullLFMName":  "Agrazal, Dario Abdiel",
+                       "strikeZoneTop":  3.299,
+                       "strikeZoneBottom":  1.665
+                   }
+               ]
+}

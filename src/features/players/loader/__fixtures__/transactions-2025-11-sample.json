@@ -1,0 +1,245 @@
+{
+    "copyright":  "Copyright 2026 MLB Advanced Media, L.P.  Use of any content on this page acknowledges agreement to the terms posted here http://gdx.mlb.com/components/copyright.txt",
+    "transactions":  [
+                         {
+                             "id":  886680,
+                             "person":  {
+                                            "id":  669289,
+                                            "fullName":  "Santiago Espinal",
+                                            "link":  "/api/v1/people/669289",
+                                            "nameSlug":  "santiago-espinal-669289"
+                                        },
+                             "toTeam":  {
+                                            "id":  416,
+                                            "name":  "Louisville Bats",
+                                            "link":  "/api/v1/teams/416"
+                                        },
+                             "date":  "2025-11-01",
+                             "effectiveDate":  "2025-11-01",
+                             "resolutionDate":  "2025-11-01",
+                             "typeCode":  "DFA",
+                             "typeDesc":  "Declared Free Agency",
+                             "description":  "3B Santiago Espinal elected free agency."
+                         },
+                         {
+                             "id":  876608,
+                             "person":  {
+                                            "id":  647336,
+                                            "fullName":  "Michael Soroka",
+                                            "link":  "/api/v1/people/647336",
+                                            "nameSlug":  "michael-soroka-647336"
+                                        },
+                             "toTeam":  {
+                                            "id":  112,
+                                            "name":  "Chicago Cubs",
+                                            "link":  "/api/v1/teams/112"
+                                        },
+                             "date":  "2025-11-02",
+                             "effectiveDate":  "2025-11-02",
+                             "resolutionDate":  "2025-11-02",
+                             "typeCode":  "DFA",
+                             "typeDesc":  "Declared Free Agency",
+                             "description":  "RHP Michael Soroka elected free agency."
+                         },
+                         {
+                             "id":  874420,
+                             "person":  {
+                                            "id":  642133,
+                                            "fullName":  "Rowdy Tellez",
+                                            "link":  "/api/v1/people/642133",
+                                            "nameSlug":  "rowdy-tellez-642133"
+                                        },
+                             "toTeam":  {
+                                            "id":  140,
+                                            "name":  "Texas Rangers",
+                                            "link":  "/api/v1/teams/140"
+                                        },
+                             "date":  "2025-11-02",
+                             "effectiveDate":  "2025-11-02",
+                             "resolutionDate":  "2025-11-02",
+                             "typeCode":  "DFA",
+                             "typeDesc":  "Declared Free Agency",
+                             "description":  "1B Rowdy Tellez elected free agency."
+                         },
+                         {
+                             "id":  874485,
+                             "person":  {
+                                            "id":  816404,
+                                            "fullName":  "Michael Correa",
+                                            "link":  "/api/v1/people/816404",
+                                            "nameSlug":  "michael-correa-816404"
+                                        },
+                             "toTeam":  {
+                                            "id":  608,
+                                            "name":  "DSL Cardinals",
+                                            "link":  "/api/v1/teams/608"
+                                        },
+                             "date":  "2025-11-01",
+                             "effectiveDate":  "2025-11-01",
+                             "resolutionDate":  "2025-11-01",
+                             "typeCode":  "REL",
+                             "typeDesc":  "Released",
+                             "description":  "DSL Cardinals released RHP Michael Correa."
+                         },
+                         {
+                             "id":  874518,
+                             "person":  {
+                                            "id":  825642,
+                                            "fullName":  "Juan Figaro",
+                                            "link":  "/api/v1/people/825642",
+                                            "nameSlug":  "juan-figaro-825642"
+                                        },
+                             "toTeam":  {
+                                            "id":  632,
+                                            "name":  "DSL Twins",
+                                            "link":  "/api/v1/teams/632"
+                                        },
+                             "date":  "2025-11-03",
+                             "effectiveDate":  "2025-11-03",
+                             "resolutionDate":  "2025-11-03",
+                             "typeCode":  "REL",
+                             "typeDesc":  "Released",
+                             "description":  "DSL Twins released RHP Juan Figaro."
+                         },
+                         {
+                             "id":  874520,
+                             "person":  {
+                                            "id":  605138,
+                                            "fullName":  "Wes Benjamin",
+                                            "link":  "/api/v1/people/605138",
+                                            "nameSlug":  "wes-benjamin-605138"
+                                        },
+                             "toTeam":  {
+                                            "id":  4904,
+                                            "name":  "El Paso Chihuahuas",
+                                            "link":  "/api/v1/teams/4904"
+                                        },
+                             "date":  "2025-11-03",
+                             "effectiveDate":  "2025-11-03",
+                             "resolutionDate":  "2025-11-03",
+                             "typeCode":  "REL",
+                             "typeDesc":  "Released",
+                             "description":  "El Paso Chihuahuas released LHP Wes Benjamin."
+                         },
+                         {
+                             "id":  877087,
+                             "person":  {
+                                            "id":  837260,
+                                            "fullName":  "Andey Garrido",
+                                            "link":  "/api/v1/people/837260",
+                                            "nameSlug":  "andey-garrido-837260"
+                                        },
+                             "toTeam":  {
+                                            "id":  138,
+                                            "name":  "St. Louis Cardinals",
+                                            "link":  "/api/v1/teams/138"
+                                        },
+                             "date":  "2025-11-01",
+                             "effectiveDate":  "2025-11-01",
+                             "resolutionDate":  "2025-11-01",
+                             "typeCode":  "SFA",
+                             "typeDesc":  "Signed as Free Agent",
+                             "description":  "St. Louis Cardinals signed free agent OF Andey Garrido to a minor league contract."
+                         },
+                         {
+                             "id":  874788,
+                             "person":  {
+                                            "id":  837219,
+                                            "fullName":  "Saúl Figuereo",
+                                            "link":  "/api/v1/people/837219",
+                                            "nameSlug":  "saul-figuereo-837219"
+                                        },
+                             "toTeam":  {
+                                            "id":  138,
+                                            "name":  "St. Louis Cardinals",
+                                            "link":  "/api/v1/teams/138"
+                                        },
+                             "date":  "2025-11-01",
+                             "effectiveDate":  "2025-11-01",
+                             "resolutionDate":  "2025-11-01",
+                             "typeCode":  "SFA",
+                             "typeDesc":  "Signed as Free Agent",
+                             "description":  "St. Louis Cardinals signed free agent OF Saul Figuereo to a minor league contract."
+                         },
+                         {
+                             "id":  874537,
+                             "person":  {
+                                            "id":  656120,
+                                            "fullName":  "Jean Henriquez",
+                                            "link":  "/api/v1/people/656120",
+                                            "nameSlug":  "jean-henriquez-656120"
+                                        },
+                             "toTeam":  {
+                                            "id":  110,
+                                            "name":  "Baltimore Orioles",
+                                            "link":  "/api/v1/teams/110"
+                                        },
+                             "date":  "2025-11-03",
+                             "effectiveDate":  "2025-11-03",
+                             "resolutionDate":  "2025-11-03",
+                             "typeCode":  "SFA",
+                             "typeDesc":  "Signed as Free Agent",
+                             "description":  "Baltimore Orioles signed free agent RHP Jean Henriquez to a minor league contract."
+                         },
+                         {
+                             "id":  877431,
+                             "person":  {
+                                            "id":  572191,
+                                            "fullName":  "Michael A. Taylor",
+                                            "link":  "/api/v1/people/572191",
+                                            "nameSlug":  "michael-a-taylor-572191"
+                                        },
+                             "toTeam":  {
+                                            "id":  145,
+                                            "name":  "Chicago White Sox",
+                                            "link":  "/api/v1/teams/145"
+                                        },
+                             "date":  "2025-11-02",
+                             "effectiveDate":  "2025-11-02",
+                             "resolutionDate":  "2025-11-02",
+                             "typeCode":  "RET",
+                             "typeDesc":  "Retired",
+                             "description":  "RF Michael A. Taylor retired."
+                         },
+                         {
+                             "id":  876497,
+                             "person":  {
+                                            "id":  683345,
+                                            "fullName":  "Caden Shapiro",
+                                            "link":  "/api/v1/people/683345",
+                                            "nameSlug":  "caden-shapiro-683345"
+                                        },
+                             "toTeam":  {
+                                            "id":  470,
+                                            "name":  "FCL Pirates",
+                                            "link":  "/api/v1/teams/470"
+                                        },
+                             "date":  "2025-11-07",
+                             "effectiveDate":  "2025-11-07",
+                             "resolutionDate":  "2025-11-07",
+                             "typeCode":  "RET",
+                             "typeDesc":  "Retired",
+                             "description":  "OF Caden Shapiro retired."
+                         },
+                         {
+                             "id":  876928,
+                             "person":  {
+                                            "id":  801902,
+                                            "fullName":  "Bennett Markinson",
+                                            "link":  "/api/v1/people/801902",
+                                            "nameSlug":  "bennett-markinson-801902"
+                                        },
+                             "toTeam":  {
+                                            "id":  469,
+                                            "name":  "FCL Phillies",
+                                            "link":  "/api/v1/teams/469"
+                                        },
+                             "date":  "2025-11-12",
+                             "effectiveDate":  "2025-11-12",
+                             "resolutionDate":  "2025-11-12",
+                             "typeCode":  "RET",
+                             "typeDesc":  "Retired",
+                             "description":  "C Bennett Markinson retired."
+                         }
+                     ]
+}

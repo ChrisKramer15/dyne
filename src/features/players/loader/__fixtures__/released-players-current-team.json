@@ -1,0 +1,174 @@
+[
+  {
+    "label": "released-in-season",
+    "person": {
+      "id": 592454,
+      "fullName": "Tommy Kahnle",
+      "link": "/api/v1/people/592454",
+      "firstName": "Thomas",
+      "lastName": "Kahnle",
+      "primaryNumber": "48",
+      "birthDate": "1989-08-07",
+      "currentAge": 37,
+      "birthCity": "Latham",
+      "birthStateProvince": "NY",
+      "birthCountry": "USA",
+      "height": "6' 1\"",
+      "weight": 230,
+      "active": true,
+      "currentTeam": {
+        "id": 533,
+        "name": "Worcester Red Sox",
+        "link": "/api/v1/teams/533",
+        "parentOrgId": 111
+      },
+      "primaryPosition": {
+        "code": "1",
+        "name": "Pitcher",
+        "type": "Pitcher",
+        "abbreviation": "P"
+      },
+      "useName": "Tommy",
+      "useLastName": "Kahnle",
+      "middleName": "Robert",
+      "boxscoreName": "Kahnle",
+      "nickName": "King Kahn",
+      "gender": "M",
+      "isPlayer": true,
+      "isVerified": true,
+      "draftYear": 2010,
+      "pronunciation": "CANE-lee",
+      "mlbDebutDate": "2014-04-03",
+      "batSide": {
+        "code": "R",
+        "description": "Right"
+      },
+      "pitchHand": {
+        "code": "R",
+        "description": "Right"
+      },
+      "nameFirstLast": "Tommy Kahnle",
+      "nameSlug": "tommy-kahnle-592454",
+      "firstLastName": "Tommy Kahnle",
+      "lastFirstName": "Kahnle, Tommy",
+      "lastInitName": "Kahnle, T",
+      "initLastName": "T Kahnle",
+      "fullFMLName": "Thomas Robert Kahnle",
+      "fullLFMName": "Kahnle, Thomas Robert",
+      "strikeZoneTop": 3.255,
+      "strikeZoneBottom": 1.643
+    },
+    "releaseTransactions": [
+      {
+        "id": 933897,
+        "person": {
+          "id": 592454,
+          "fullName": "Tommy Kahnle",
+          "link": "/api/v1/people/592454",
+          "nameSlug": "tommy-kahnle-592454"
+        },
+        "toTeam": {
+          "id": 533,
+          "name": "Worcester Red Sox",
+          "link": "/api/v1/teams/533"
+        },
+        "date": "2026-08-01",
+        "effectiveDate": "2026-08-01",
+        "resolutionDate": "2026-08-01",
+        "typeCode": "REL",
+        "typeDesc": "Released",
+        "description": "Worcester Red Sox released RHP Tommy Kahnle."
+      }
+    ],
+    "laterTransactions": [
+      {
+        "date": "2026-08-01",
+        "typeCode": "REL",
+        "description": "Worcester Red Sox released RHP Tommy Kahnle."
+      }
+    ]
+  },
+  {
+    "label": "released-before-playing",
+    "person": {
+      "id": 838802,
+      "fullName": "James Colyer",
+      "link": "/api/v1/people/838802",
+      "firstName": "James",
+      "lastName": "Colyer",
+      "birthDate": "1999-04-04",
+      "currentAge": 27,
+      "birthCity": "Hayward",
+      "birthStateProvince": "CA",
+      "birthCountry": "USA",
+      "height": "6' 4\"",
+      "weight": 215,
+      "active": false,
+      "currentTeam": {
+        "id": 120,
+        "name": "Washington Nationals",
+        "link": "/api/v1/teams/120"
+      },
+      "primaryPosition": {
+        "code": "1",
+        "name": "Pitcher",
+        "type": "Pitcher",
+        "abbreviation": "P"
+      },
+      "useName": "James",
+      "useLastName": "Colyer",
+      "middleName": "Alan",
+      "boxscoreName": "Colyer",
+      "gender": "M",
+      "isPlayer": true,
+      "isVerified": true,
+      "batSide": {
+        "code": "R",
+        "description": "Right"
+      },
+      "pitchHand": {
+        "code": "R",
+        "description": "Right"
+      },
+      "nameFirstLast": "James Colyer",
+      "nameSlug": "james-colyer-838802",
+      "firstLastName": "James Colyer",
+      "lastFirstName": "Colyer, James",
+      "lastInitName": "Colyer, J",
+      "initLastName": "J Colyer",
+      "fullFMLName": "James Alan Colyer",
+      "fullLFMName": "Colyer, James Alan",
+      "strikeZoneTop": 3.388,
+      "strikeZoneBottom": 1.71
+    },
+    "releaseTransactions": [
+      {
+        "id": 891350,
+        "person": {
+          "id": 838802,
+          "fullName": "James Colyer",
+          "link": "/api/v1/people/838802",
+          "nameSlug": "james-colyer-838802"
+        },
+        "toTeam": {
+          "id": 120,
+          "name": "Washington Nationals",
+          "link": "/api/v1/teams/120"
+        },
+        "date": "2026-03-10",
+        "effectiveDate": "2026-03-10",
+        "resolutionDate": "2026-03-10",
+        "typeCode": "REL",
+        "typeDesc": "Released",
+        "description": "Washington Nationals released RHP James Colyer."
+      }
+    ],
+    "laterTransactions": [
+      {
+        "date": "2026-03-10",
+        "typeCode": "REL",
+        "description": "Washington Nationals released RHP James Colyer."
+      }
+    ]
+  }
+]
